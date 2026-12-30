@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royale HUB — Hesap Silme / Delete Account</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0B0F19;color:#E2E8F0;margin:0;padding:24px 16px;line-height:1.6}
+    .card{max-width:520px;margin:24px auto;background:#151C2C;border:1px solid rgba(255,184,0,0.3);border-radius:16px;padding:26px}
+    h1{color:#FFB800;font-size:21px;margin-top:0}
+    label{display:block;font-size:13px;font-weight:700;color:#CBD5E1;margin:12px 0 6px}
+    input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0B1120;color:#F8FAFC;font-size:14px}
+    button{width:100%;margin-top:18px;padding:12px;border-radius:10px;border:0;background:#E11D48;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+    p{font-size:13.5px;color:#94A3B8}
+    a{color:#38BDF8}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Royale HUB — Hesap ve Veri Silme / Delete Account</h1>
+    <p>🇹🇷 E-posta ve şifrenizle doğrulama yaparak hesabınızı, aktif oturumlarınızı, sohbet mesajlarınızı ve paylaştığınız desteleri kalıcı olarak silebilirsiniz.</p>
+    <p>🇬🇧 Verify with your registered email and password to permanently delete your account, active sessions, chat messages, and shared decks.</p>
+    
+    <div id="durum" role="status" hidden style="margin-bottom:16px;padding:12px 14px;border-radius:10px;border:1px solid;font-weight:700"></div>
+    <form id="form" method="POST" action="https://emddsvwcftaeogbbvnix.supabase.co/functions/v1/api/delete-account">
+      <label for="email">E-posta / Email</label>
+      <input id="email" name="email" type="email" required placeholder="ornek@email.com" />
+      <label for="password">Şifre / Password</label>
+      <input id="password" name="password" type="password" required minlength="6" />
+      <button type="submit">Hesabımı Kalıcı Olarak Sil / Delete Account Permanently</button>
+    </form>
+    <p style="margin-top:18px"><a href="/privacy/">← Gizlilik Politikası / Privacy Policy</a></p>
+  </div>
+  <script>
+    var form = document.getElementById('form');
+    var durum = document.getElementById('durum');
+    function goster(metin, tamam) {
+      durum.hidden = false;
+      durum.textContent = metin;
+      durum.style.color = tamam ? '#86EFAC' : '#FDA4AF';
+      durum.style.borderColor = tamam ? '#4ADE80' : '#F43F5E';
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var dugme = form.querySelector('button');
+      dugme.disabled = true;
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+        .then(function (res) {
+          if (res.status === 200) {
+            form.hidden = true;
+            goster('✅ Hesabınız ve verileriniz kalıcı olarak silindi. / Your account and data have been permanently deleted.', true);
+          } else if (res.status === 401) {
+            goster('E-posta veya şifre hatalı. / Invalid email or password.', false);
+          } else if (res.status === 429) {
+            goster('Çok fazla deneme. Birkaç dakika sonra tekrar deneyin. / Too many attempts. Try again in a few minutes.', false);
+          } else {
+            goster('İşlem tamamlanamadı, tekrar deneyin. / Could not complete the request, please try again.', false);
+          }
+        })
+        .catch(function () { goster('Bağlantı kurulamadı. / Connection failed.', false); })
+        .then(function () { dugme.disabled = false; });
+    });
+  </script>
+</body>
+</html>
