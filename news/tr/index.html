@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royale HUB — Güncel Clash Royale Haberleri &amp; Meta | Royale HUB</title>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Royale HUB: Decks & Stats" />
+  <meta property="og:url" content="https://tahakablann-web.github.io/news/tr/" />
+  <meta property="og:image" content="https://tahakablann-web.github.io/logo.png" />
+  <meta property="og:title" content="Royale HUB — Güncel Clash Royale Haberleri &amp; Meta" />
+  <meta property="og:description" content="En güncel Clash Royale denge değişiklikleri, sezon haberleri ve topluluk desteleri Royale HUB uygulamasında!" />
+  
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Royale HUB — Güncel Clash Royale Haberleri &amp; Meta" />
+  <meta name="twitter:description" content="En güncel Clash Royale denge değişiklikleri, sezon haberleri ve topluluk desteleri Royale HUB uygulamasında!" />
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #18223D 0%, #0B1120 55%, #060911 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 184, 0, 0.35);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .sticky-inner {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sticky-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-meta { min-width: 0; }
+    .brand-name { font-size: 14px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.4px; }
+    .brand-name span { color: #FFB800; }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #38BDF8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sticky-btn {
+      background: linear-gradient(135deg, #FFB800, #F59E0B);
+      color: #0B1120;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 9px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(255, 184, 0, 0.28);
+    }
+    .main-wrap {
+      width: 100%;
+      max-width: 600px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+    .card {
+      background: #131A2A;
+      border: 1px solid rgba(255, 184, 0, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+    }
+    .cover { width: 100%; max-height: 250px; object-fit: cover; display: block; background: #0B1120; }
+    .body { padding: 18px; }
+    .tag {
+      display: inline-block;
+      background: rgba(255, 184, 0, 0.16);
+      border: 1px solid rgba(255, 184, 0, 0.55);
+      color: #FDE047;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .date { color: #94A3B8; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 22px; line-height: 1.3; font-weight: 900; margin-bottom: 12px; color: #FFFFFF; }
+    .teaser-wrap { position: relative; margin-bottom: 14px; }
+    .teaser-box {
+      position: relative;
+      max-height: 220px;
+      overflow: hidden;
+    }
+    .teaser-p {
+      color: #CBD5E1;
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .teaser-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 115px;
+      background: linear-gradient(to bottom, rgba(19, 26, 42, 0) 0%, rgba(19, 26, 42, 0.88) 62%, #131A2A 100%);
+      pointer-events: none;
+    }
+    .teaser-cta-wrap {
+      position: relative;
+      margin-top: -26px;
+      z-index: 4;
+      text-align: center;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #FFB800 0%, #F59E0B 100%);
+      color: #0B1120;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14.5px;
+      line-height: 1.35;
+      padding: 14px 16px;
+      border-radius: 13px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 184, 0, 0.34);
+    }
+    .why-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .why-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FDE047;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 10px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .feat-card {
+      background: #0B1120;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .feat-title { font-size: 12.5px; font-weight: 900; color: #F8FAFC; margin-bottom: 3px; }
+    .feat-desc { font-size: 11.5px; line-height: 1.45; color: #94A3B8; }
+    .btn-play-secondary {
+      display: block;
+      width: 100%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7DD3FC;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .source { color: #64748B; font-size: 11px; margin-top: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-brand">
+        <img src="/logo.png" alt="Royale HUB" width="36" height="36" style="border-radius:10px;border:1.5px solid #f59e0b;object-fit:cover;display:block;" />
+        <div class="brand-meta">
+          <div class="brand-name">ROYALE <span>HUB</span></div>
+          <div class="brand-sub">Ücretsiz İndir • Canlı Meta &amp; Deste Analizi</div>
+        </div>
+      </div>
+      <a class="sticky-btn" href="https://play.google.com/store/apps/details?id=com.royalehub.decksstats" onclick="return openPlayStore(event);">Uygulamayı İndir</a>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <div class="card">
+      
+      <div class="body">
+        <div class="tag">📰 ROYALE HUB</div>
+        
+        <h1>Royale HUB — Güncel Clash Royale Haberleri &amp; Meta</h1>
+
+        <div class="teaser-wrap">
+          <div class="teaser-box">
+            <p class="teaser-p">En güncel Clash Royale denge değişiklikleri, sezon haberleri ve topluluk desteleri Royale HUB uygulamasında!</p>
+            <div class="teaser-fade"></div>
+          </div>
+          <div class="teaser-cta-wrap">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.royalehub.decksstats" onclick="return openArticleSmart(event);">Haberin Devamını &amp; Yeni Meta Destelerini Royale HUB&#39;da Gör</a>
+          </div>
+        </div>
+
+        <div class="why-section">
+          <div class="why-title">Neden Royale HUB?</div>
+          <div class="features-grid">
+            <div class="feat-card">
+              <div class="feat-icon">🎯</div>
+              <div>
+                <div class="feat-title">Hesabına Özel Deste Uyumu</div>
+                <div class="feat-desc">Kart seviyene ve evrimlerine göre sana en uygun meta destesini bul.</div>
+              </div>
+            </div><div class="feat-card">
+              <div class="feat-icon">⚔️</div>
+              <div>
+                <div class="feat-title">Tek Tıkla Oyuna Kopyala</div>
+                <div class="feat-desc">Beğendiğin desteyi saniyeler içinde Clash Royale&#39;e aktar.</div>
+              </div>
+            </div><div class="feat-card">
+              <div class="feat-icon">📊</div>
+              <div>
+                <div class="feat-title">Form, Tilt &amp; Kabus Eşleşme Analizi</div>
+                <div class="feat-desc">Hangi kartlara karşı kaybettiğini ve kupa trendini gör.</div>
+              </div>
+            </div><div class="feat-card">
+              <div class="feat-icon">🔔</div>
+              <div>
+                <div class="feat-title">Anlık Denge &amp; Sezon Haberleri</div>
+                <div class="feat-desc">Yeni güncellemeleri ve meta değişimlerini ilk sen öğren.</div>
+              </div>
+            </div>
+          </div>
+          <a class="btn-play-secondary" href="https://play.google.com/store/apps/details?id=com.royalehub.decksstats" onclick="return openPlayStore(event);">Google Play&#39;den İndir (Royale HUB)</a>
+        </div>
+
+        <div class="source">Royale HUB haberi (resmi değildir)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var playUrl = "https://play.google.com/store/apps/details?id=com.royalehub.decksstats";
+    var marketUrl = "market://details?id=com.royalehub.decksstats";
+    var newsId = new URLSearchParams(location.search).get('id') || '';
+    var deepLink = 'royalehub://news/' + encodeURIComponent(newsId);
+    var androidIntentUrl = 'intent://news/' + encodeURIComponent(newsId) + '#Intent;scheme=royalehub;package=com.royalehub.decksstats;S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+    var articleFallbackUrl = "https://play.google.com/store/apps/details?id=com.royalehub.decksstats";
+
+    function openPlayStore(ev) {
+      var isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (!isAndroid) {
+        return true;
+      }
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var settled = false;
+      var onHide = function() {
+        if (document.hidden || document.visibilityState === 'hidden') {
+          settled = true;
+        }
+      };
+      document.addEventListener('visibilitychange', onHide, { once: true });
+      window.addEventListener('pagehide', function() { settled = true; }, { once: true });
+      try {
+        window.location.href = marketUrl;
+      } catch (e) {
+        void e;
+      }
+      setTimeout(function() {
+        if (!settled && document.visibilityState !== 'hidden') {
+          window.location.href = playUrl;
+        }
+      }, 500);
+      return false;
+    }
+
+    function openArticleSmart(ev) {
+      var isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (!isAndroid) {
+        return true;
+      }
+      if (ev && ev.preventDefault) ev.preventDefault();
+      try {
+        window.location.href = androidIntentUrl;
+      } catch (e) {
+        try {
+          window.location.href = playUrl;
+        } catch (err) {
+          void err;
+        }
+      }
+      return false;
+    }
+  </script>
+  <script>
+    function kisalt(metin, sinir) {
+      if (metin.length <= sinir) return metin;
+      var kesik = metin.slice(0, sinir);
+      return kesik.slice(0, Math.max(kesik.lastIndexOf(' '), 40)) + '...';
+    }
+    fetch('https://emddsvwcftaeogbbvnix.supabase.co/functions/v1/api/api/news?lang=tr')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var haber = (data.items || []).find(function (n) { return String(n.id) === newsId; });
+        if (!haber) return;
+        document.title = haber.title + ' | Royale HUB';
+        document.querySelector('h1').textContent = haber.title;
+        if (haber.tag) document.querySelector('.tag').textContent = haber.tag;
+        var kutu = document.querySelector('.teaser-box');
+        kutu.querySelectorAll('.teaser-p').forEach(function (p) { p.remove(); });
+        var solma = kutu.querySelector('.teaser-fade');
+        var toplam = 0;
+        String(haber.fullContent || haber.summary || '').split(/\n{2,}/).some(function (blok) {
+          var metin = blok.trim();
+          if (!metin || metin.toLowerCase() === haber.title.toLowerCase()) return false;
+          var p = document.createElement('p');
+          p.className = 'teaser-p';
+          p.textContent = kisalt(metin, 520 - toplam);
+          kutu.insertBefore(p, solma);
+          toplam += p.textContent.length;
+          return toplam >= 460;
+        });
+        if (haber.isAdmin) document.querySelector('.source').textContent = 'Kaynak: Royale HUB Yönetici Duyurusu';
+        var tarih = new Date(haber.publishedAt);
+        if (!isNaN(tarih)) {
+          var satir = document.createElement('div');
+          satir.className = 'date';
+          satir.textContent = '🕒 ' + tarih.toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+          document.querySelector('h1').before(satir);
+        }
+        if (/^https:\/\//.test(haber.imageUrl || '')) {
+          var kapak = document.createElement('img');
+          kapak.className = 'cover';
+          kapak.alt = '';
+          kapak.src = haber.imageUrl;
+          document.querySelector('.card').prepend(kapak);
+        }
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
